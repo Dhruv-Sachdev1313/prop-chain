@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
 import { Navbar } from './components/Layout/Navbar';
+import { WalletModal } from './components/WalletModal/WalletModal';
 import { HomePage } from './pages/HomePage';
 import { ListingsPage } from './pages/ListingsPage';
 import { PropertyDetailPage } from './pages/PropertyDetailPage';
@@ -9,14 +10,29 @@ import { DashboardPage } from './pages/DashboardPage';
 
 const AppContent: React.FC = () => {
   const [walletConnected, setWalletConnected] = useState(false);
+  const [isWalletModalOpen, setIsWalletModalOpen] = useState(false);
+  const [connectedWallet, setConnectedWallet] = useState<string | null>(null);
+  const [walletAddress, setWalletAddress] = useState<string | null>(null);
   const [favorites, setFavorites] = useState(['1', '4']);
   const navigate = useNavigate();
 
   const handleConnectWallet = () => {
-    // Mock wallet connection with animation
-    setTimeout(() => {
-      setWalletConnected(!walletConnected);
-    }, 1000);
+    if (walletConnected) {
+      // Disconnect wallet
+      setWalletConnected(false);
+      setConnectedWallet(null);
+      setWalletAddress(null);
+    } else {
+      // Open wallet selection modal
+      setIsWalletModalOpen(true);
+    }
+  };
+
+  const handleWalletSelect = (walletId: string, address: string) => {
+    // Real wallet connection - no timeout needed since connection is immediate
+    setConnectedWallet(walletId);
+    setWalletAddress(address);
+    setWalletConnected(true);
   };
 
   const handleToggleFavorite = (propertyId: string) => {
@@ -36,6 +52,14 @@ const AppContent: React.FC = () => {
       <Navbar 
         onConnectWallet={handleConnectWallet}
         walletConnected={walletConnected}
+        connectedWallet={connectedWallet}
+        walletAddress={walletAddress}
+      />
+      
+      <WalletModal
+        isOpen={isWalletModalOpen}
+        onClose={() => setIsWalletModalOpen(false)}
+        onWalletSelect={handleWalletSelect}
       />
       
       <Routes>

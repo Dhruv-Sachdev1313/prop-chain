@@ -5,12 +5,18 @@ import { Home, Search, Heart, User, Wallet } from 'lucide-react';
 interface NavbarProps {
   onConnectWallet: () => void;
   walletConnected: boolean;
+  connectedWallet?: string | null;
+  walletAddress?: string | null;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onConnectWallet, walletConnected }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onConnectWallet, walletConnected, walletAddress }) => {
   const location = useLocation();
 
   const isActive = (path: string) => location.pathname === path;
+
+  const formatAddress = (address: string) => {
+    return `${address.slice(0, 6)}...${address.slice(-4)}`;
+  };
 
   return (
     <nav className="bg-white/90 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 transition-all duration-300">
@@ -81,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onConnectWallet, walletConnected
             >
               <Wallet className="w-4 h-4" />
               <span className="hidden sm:block">
-                {walletConnected ? 'Wallet Connected' : 'Connect Wallet'}
+                {walletConnected ? (walletAddress ? formatAddress(walletAddress) : 'Wallet Connected') : 'Connect Wallet'}
               </span>
             </button>
           </div>
