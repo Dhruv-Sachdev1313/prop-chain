@@ -44,3 +44,12 @@ export interface PropertyFilters {
   status?: string;
   location?: string;
 }
+
+export interface WalletOption {
+  id: string;
+  name: string;
+  icon: string;
+  description: string;
+  installed?: boolean;
+  downloadUrl?: string;
+}
